@@ -1,0 +1,22 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files (keys stay out of git — see .env.example)
+.env*
+!.env.example
+
+# generated: the production app is copied here at build time from production/app
+/public/production/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel
+/coverage
