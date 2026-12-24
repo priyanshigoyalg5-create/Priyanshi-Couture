@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Priyanshi Couture — wine, rose-ivory and champagne gold.
+   Palette picked from a block-printed dupatta: madder red, undyed
+   cotton and the zari border.
+------------------------------------------------------------------- */
+@theme {
+  --color-cream: #fbf6f1;
+  --color-ivory: #fffcf9;
+  --color-sand: #f4e8df;
+  --color-line: #ead9cf;
+  --color-ink: #2b1a20;
+  --color-muted: #6d5a60;
+
+  --color-wine-50: #fbeff1;
+  --color-wine-100: #f4d9df;
+  --color-wine-500: #a1435b;
+  --color-wine-600: #893650;
+  --color-wine-700: #722a43;
+  --color-wine-800: #5c2137;
+  --color-wine-900: #44182a;
+
+  --color-gold-50: #fbf4e6;
+  --color-gold-100: #f2e1bd;
+  --color-gold-400: #d6ac62;
+  --color-gold-500: #b6893e;
+  --color-gold-600: #8b6428;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Every text size is 2px bigger than Tailwind's default (easier to read on phones) */
+  --text-xs: calc(0.75rem + 2px);
+  --text-sm: calc(0.875rem + 2px);
+  --text-base: calc(1rem + 2px);
+  --text-lg: calc(1.125rem + 2px);
+  --text-xl: calc(1.25rem + 2px);
+  --text-2xl: calc(1.5rem + 2px);
+  --text-3xl: calc(1.875rem + 2px);
+  --text-4xl: calc(2.25rem + 2px);
+  --text-5xl: calc(3rem + 2px);
+  --text-6xl: calc(3.75rem + 2px);
+
+  --shadow-soft: 0 1px 2px rgb(43 26 32 / 0.04), 0 8px 24px -12px rgb(43 26 32 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(43 26 32 / 0.05), 0 18px 40px -18px rgb(43 26 32 / 0.35);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-size: calc(1rem + 2px);
+}
+
+/* lining figures in headings so prices line up */
+.font-display {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide number input spinners — we use our own steppers */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(135deg, #e6c27a 0%, #b6893e 45%, #8b6428 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 text-sm font-medium tracking-wide transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap;
+  }
+  .btn-sm {
+    @apply h-9 px-4 text-[15px];
+  }
+  .btn-primary {
+    @apply bg-wine-700 text-ivory hover:bg-wine-800 shadow-[0_8px_20px_-10px_rgb(92_33_55/0.75)];
+  }
+  .btn-gold {
+    @apply text-white hover:brightness-105 shadow-[0_8px_20px_-10px_rgb(182_137_62/0.9)];
+    background: linear-gradient(135deg, #d6ac62 0%, #b6893e 60%, #96702e 100%);
+  }
+  .btn-outline {
+    @apply border border-wine-700/30 text-wine-800 bg-ivory hover:bg-wine-50 hover:border-wine-700/60;
+  }
+  .btn-ghost {
+    @apply text-wine-800 hover:bg-wine-50;
+  }
+  .btn-danger {
+    @apply bg-red-700 text-white hover:bg-red-800;
+  }
+  .btn-whatsapp {
+    @apply text-white hover:brightness-105 shadow-[0_8px_20px_-10px_rgb(18_140_76/0.9)];
+    background: linear-gradient(135deg, #25d366 0%, #128c4c 100%);
+  }
+
+  .card {
+    @apply bg-ivory border border-line rounded-2xl shadow-soft;
+  }
+
+  .field-label {
+    @apply block text-[14px] font-medium uppercase tracking-[0.08em] text-muted mb-1.5;
+  }
+  .input {
+    @apply w-full h-11 rounded-xl border border-line bg-white px-3.5 text-[17px] text-ink placeholder:text-muted/60 outline-none transition focus:border-wine-600 focus:ring-4 focus:ring-wine-600/10;
+  }
+  textarea.input {
+    @apply h-auto py-2.5;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 h-8 text-[15px] text-ink/80 transition hover:border-wine-600/50;
+  }
+  .chip-active {
+    @apply bg-wine-700 border-wine-700 text-ivory hover:border-wine-700;
+  }
+
+  .eyebrow {
+    @apply text-[13px] font-medium uppercase tracking-[0.22em] text-gold-600;
+  }
+}
+
+/* bandhani-style dot texture for the dark hero bands */
+.bg-weave {
+  background-color: var(--color-wine-900);
+  background-image:
+    radial-gradient(rgb(214 172 98 / 0.22) 1px, transparent 1.6px),
+    radial-gradient(rgb(255 252 249 / 0.06) 1px, transparent 1.6px),
+    linear-gradient(160deg, var(--color-wine-800), var(--color-wine-900) 60%);
+  background-size: 18px 18px, 18px 18px, 100% 100%;
+  background-position: 0 0, 9px 9px, 0 0;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
